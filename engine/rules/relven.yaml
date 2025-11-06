@@ -1,0 +1,24 @@
+output:
+  mask: "RELVEN_{CNPJ_FILIAL}_{DATETIME}.txt"
+  encoding: "ansi"
+  line_ending: "crlf"
+  include_header: true
+header:
+  tipo_registro: "01"
+  identificacao: "RELVEN"
+  versao: "050"
+  numero_relatorio: "{UUID}"
+  data_hora_emissao: "{AAAAMMDDHHMM}"
+  cnpj_emissor: "{CNPJ_FILIAL}"
+  cnpj_destinatario: "03887830009046"
+body:
+  tipo_registro: "02"
+  columns:
+    - { name: CODIGO_VENDEDOR, source: "Código", transforms: [ {type: digits} ] }
+    - { name: NOME_VENDEDOR, source: "Nome", transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: CPF_VENDEDOR, source: "CPF", transforms: [ {type: digits} ] }
+    - { name: TELEFONE_VENDEDOR, source: "Telefone", transforms: [ {type: digits_plus_sep, keep: ["()","-"," "]} ] }
+    - { name: EMAIL_VENDEDOR, source: "Email", transforms: [ {type: lower} ] }
+validations:
+  required: [CODIGO_VENDEDOR, NOME_VENDEDOR, CPF_VENDEDOR]
+

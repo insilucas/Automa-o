@@ -1,0 +1,358 @@
+/* ============================================================================
+   EXCEL PARA NEOGRID - TEMA ESCURO PROFISSIONAL
+   Design System Corporativo de Alto Nível
+   ============================================================================ */
+
+* {
+    font-family: "Segoe UI", "San Francisco", "Helvetica Neue", Arial, sans-serif;
+    outline: none;
+}
+
+QMainWindow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #0F172A,
+        stop:1 #1E293B
+    );
+}
+
+/* HEADER ================================================================== */
+
+#header {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1E293B,
+        stop:1 #0F172A
+    );
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+#logo {
+    color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #60A5FA,
+        stop:1 #A78BFA
+    );
+}
+
+#title {
+    color: #F8FAFC;
+}
+
+#subtitle {
+    color: #94A3B8;
+}
+
+#badge {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3B82F6,
+        stop:1 #2563EB
+    );
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 4px 12px;
+}
+
+/* CARDS ==================================================================== */
+
+AnimatedCard, #card {
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+#cardTitle {
+    color: #F8FAFC;
+}
+
+#cardDesc {
+    color: #94A3B8;
+}
+
+/* INPUTS =================================================================== */
+
+#primaryInput {
+    background: #1E293B;
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #F8FAFC;
+}
+
+#primaryInput:focus {
+    border: 2px solid #3B82F6;
+    background: rgba(30, 41, 59, 0.9);
+}
+
+#primaryInput:read-only {
+    background: rgba(15, 23, 42, 0.5);
+    color: #94A3B8;
+}
+
+#secondaryInput {
+    background: #1E293B;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #F8FAFC;
+}
+
+#secondaryInput:focus {
+    border: 1px solid #3B82F6;
+    background: rgba(30, 41, 59, 0.9);
+}
+
+/* BUTTONS ================================================================== */
+
+#primaryBtn {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3B82F6,
+        stop:1 #2563EB
+    );
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 14px 24px;
+}
+
+#primaryBtn:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #60A5FA,
+        stop:1 #3B82F6
+    );
+}
+
+#primaryBtn:pressed {
+    background: #1E40AF;
+}
+
+#primaryBtn:disabled {
+    background: rgba(71, 85, 105, 0.5);
+    color: #64748B;
+}
+
+#secondaryBtn {
+    background: rgba(59, 130, 246, 0.1);
+    color: #60A5FA;
+    border: 2px solid #3B82F6;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px 20px;
+}
+
+#secondaryBtn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #60A5FA;
+}
+
+#secondaryBtn:pressed {
+    background: rgba(59, 130, 246, 0.3);
+}
+
+#iconBtn {
+    background: #1E293B;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#iconBtn:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: #3B82F6;
+}
+
+#ghostBtn {
+    background: transparent;
+    color: #94A3B8;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+#ghostBtn:hover {
+    background: rgba(148, 163, 184, 0.1);
+    color: #60A5FA;
+}
+
+/* CHECKBOXES =============================================================== */
+
+QCheckBox {
+    spacing: 10px;
+    color: #F8FAFC;
+}
+
+QCheckBox::indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    background: #1E293B;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #3B82F6;
+}
+
+QCheckBox::indicator:checked {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #3B82F6,
+        stop:1 #2563EB
+    );
+    border-color: #3B82F6;
+}
+
+/* LAYOUT OPTIONS =========================================================== */
+
+#layoutOption {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 12px;
+}
+
+#layoutOption:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: #3B82F6;
+}
+
+#layoutDesc {
+    color: #94A3B8;
+}
+
+/* LOGS PANEL =============================================================== */
+
+#logsPanel {
+    background: rgba(30, 41, 59, 0.6);
+    border-left: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+#panelTitle {
+    color: #F8FAFC;
+}
+
+#logsArea {
+    background: #020617;
+    color: #E2E8F0;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    line-height: 1.6;
+}
+
+#statsBox {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 10px;
+}
+
+#statsText {
+    color: #94A3B8;
+}
+
+/* FOOTER =================================================================== */
+
+#footer {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1E293B,
+        stop:1 #0F172A
+    );
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+#validationMsg {
+    color: #94A3B8;
+}
+
+#hint {
+    color: #64748B;
+}
+
+/* STATUS BAR =============================================================== */
+
+#statusBar {
+    background: #1E293B;
+    border-top: 1px solid rgba(148, 163, 184, 0.05);
+    color: #94A3B8;
+}
+
+#statusProgress {
+    background: rgba(15, 23, 42, 0.5);
+    border: none;
+    border-radius: 2px;
+}
+
+#statusProgress::chunk {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #3B82F6,
+        stop:1 #8B5CF6
+    );
+    border-radius: 2px;
+}
+
+/* SCROLLBARS =============================================================== */
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: rgba(148, 163, 184, 0.5);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+}
+
+QScrollBar::handle:horizontal {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 5px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: rgba(148, 163, 184, 0.5);
+}
+
+/* TOOLTIPS ================================================================= */
+
+QToolTip {
+    background: #F8FAFC;
+    color: #0F172A;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+/* SPLITTER ================================================================= */
+
+QSplitter::handle {
+    background: transparent;
+    width: 1px;
+}
+
+QSplitter::handle:hover {
+    background: #3B82F6;
+}

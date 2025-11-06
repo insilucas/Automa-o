@@ -1,0 +1,30 @@
+output:
+  mask: "RELCLI_{CNPJ_FILIAL}_{DATETIME}.txt"
+  encoding: "ansi"
+  line_ending: "crlf"
+  include_header: true
+header:
+  tipo_registro: "01"
+  identificacao: "RELCLI"
+  versao: "050"
+  numero_relatorio: "{UUID}"
+  data_hora_emissao: "{AAAAMMDDHHMM}"
+  cnpj_emissor: "{CNPJ_FILIAL}"
+  cnpj_destinatario: "03887830009046"
+body:
+  tipo_registro: "02"
+  columns:
+    - { name: CODIGO_CLIENTE,     source: "CNPJ",      type: "AN", max_length: 20, transforms: [ {type: digits} ], lgpd_code: true }
+    - { name: CEP_CLIENTE,        source: "CEP",       type: "N",  max_length: 8,  transforms: [ {type: digits} ] }
+    - { name: UF_CLIENTE,         source: "UF",        type: "AN", max_length: 2 }
+    - { name: CIDADE_CLIENTE,     source: "Cidade",    type: "AN", max_length: 100, transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: ENDERECO_CLIENTE,   source: ["Logradouro","Número","Complemento"], type: "AN", max_length: 100, transforms: [ {type: concat, sep: " "}, {type: upper}, {type: strip_accents} ], lgpd_field: true }
+    - { name: BAIRRO_CLIENTE,     source: "Bairro",    type: "AN", max_length: 50,  transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: NOME_CLIENTE,       source: "Nome",      type: "AN", max_length: 100, transforms: [ {type: upper}, {type: strip_accents} ], lgpd_field: true }
+    - { name: COD_SEGMENTO_CLIENTE, source: "Segmentação", type: "AN", max_length: 3, default: "169" }
+    - { name: FREQUENCIA_VISITA,  type: "AN", max_length: 2, default: "04" }
+    - { name: TELEFONE_CLIENTE,   source: "Telefone principal", type: "AN", max_length: 20, transforms: [ {type: digits_plus_sep, keep: ["()","-","/"," "]} ], lgpd_field: true }
+    - { name: CONTATO_CLIENTE,    type: "AN", max_length: 50, default: "", lgpd_field: true }
+validations:
+  required: [CODIGO_CLIENTE, UF_CLIENTE, CIDADE_CLIENTE, ENDERECO_CLIENTE, NOME_CLIENTE]
+

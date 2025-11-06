@@ -1,0 +1,170 @@
+Guia para planejar, construir e empacotar um app com GUI moderna que gera os TXT Neogrid (RELCLI, RELEST, RELPRO, RELVEN, VENDAS) a partir de Excel, usando o TRAE como ambiente/assistente e um motor Python para precisão nas transformações.
+
+1) Premissas dos layouts
+
+TXT com | (PIPE), ANSI e CRLF.
+
+Estrutura: Registro 01 (cabeçalho) + blocos 02/03.
+
+Datas AAAAMMDD e AAAAMMDDHHMM; decimais 10 02/10 05.
+
+LGPD: onde indicado, usar “Pessoa Física”.
+
+Máscara de nomes: RELCLI_CNPJFILIAL_AAAAMMDDHHMMSS.txt, VENDAS_CNPJINDUSTRIA_CNPJFILIAL_AAAAMMDDHHMMSS.txt, etc.
+
+2) Arquitetura (TRAE + Python)
+
+GUI (stack web, ex.: React/Vite) + motor Python (pandas/openpyxl/pyyaml).
+
+Frontend: 1 tela (inputs, ações, logs).
+
+Backend: executa o script Python via CLI com parâmetros.
+
+Config: rules/ com relcli.yaml, relest.yaml, relpro.yaml, relven.yaml, vendas.yaml.
+
+Estrutura:
+
+excel-neogrid-trae/
+├─ app/                # GUI (React/Vite) — assistida pelo TRAE
+├─ engine/             # Motor Python
+│  ├─ excel2neogrid.py
+│  ├─ rules/
+│  │  ├─ relcli.yaml
+│  │  ├─ relest.yaml
+│  │  ├─ relpro.yaml
+│  │  ├─ relven.yaml
+│  │  └─ vendas.yaml
+│  └─ requirements.txt
+├─ out/
+└─ README.md
+
+3) Setup no TRAE (passo a passo)
+
+Instalar TRAE e criar projeto (ou clonar repo).
+
+Rules do projeto (no TRAE): objetivo, padrões de código, convenções de nomes, diretrizes de UX.
+
+Function Points no Builder: importar Excel, selecionar layouts, preencher CNPJs/intervalo, gerar TXT, abrir pasta, logs.
+
+Actions (scripts) no TRAE:
+
+venv Python e dependências
+
+validate: python engine/excel2neogrid.py --validate --excel <arquivo> --out ./out ...
+
+generate: python engine/excel2neogrid.py --generate --excel <arquivo> --out ./out ...
+
+4) GUI — requisitos
+
+Entrada: seletor Excel, pasta de saída, período (p/ RELEST/VENDAS), CNPJ Indústria, CNPJ Filial, checkboxes (RELCLI/RELEST/RELPRO/RELVEN/VENDAS).
+
+Ações:
+
+Validar (dry-run): checa obrigatórios, formatos, chaves NF, decimais, nomes de arquivo.
+
+Gerar TXT: executa motor Python e mostra progresso.
+
+Abrir out/.
+
+Logs em tempo real: stdout/stderr do processo Python.
+
+UI: cards, cantos 2xl, sombras suaves, toasts, tema claro/escuro.
+
+5) Motor Python — especificação
+
+CLI: --excel, --out, --cnpj-ind, --cnpj-filial, --periodo-inicio, --periodo-fim, --layouts RELCLI,RELEST,RELPRO,RELVEN,VENDAS, --validate|--generate.
+
+Passos:
+
+Ler Excel (pandas).
+
+Aplicar regras YAML por layout (normalizações, datas/decimais, LGPD).
+
+Validar obrigatórios e integrações (VENDAS: elo 02↔03).
+
+Montar 01/02/03 na ordem exata.
+
+Gerar TXT PIPE/ANSI/CRLF com máscara correta.
+
+Saída: TXT em out/ + logs/*.log com métricas.
+
+requirements.txt:
+
+pandas>=2.2.0
+openpyxl>=3.1.2
+pyyaml>=6.0.1
+
+6) Exemplo rules/relcli.yaml
+
+output:
+  mask: "RELCLI_{CNPJ_FILIAL}_{DATETIME}.txt"
+  encoding: "ansi"
+  line_ending: "crlf"
+  include_header: true
+header:
+  tipo_registro: "01"
+  identificacao: "RELCLI"
+  versao: "050"
+  numero_relatorio: "{UUID}"
+  data_hora_emissao: "{AAAAMMDDHHMM}"
+  cnpj_emissor: "{CNPJ_FILIAL}"
+  cnpj_destinatario: "03887830009046"
+body:
+  tipo_registro: "02"
+  columns:
+    - { name: CODIGO_CLIENTE,     source: "CNPJ",      transforms: [ {type: digits} ] }
+    - { name: CEP_CLIENTE,        source: "CEP",       transforms: [ {type: digits} ] }
+    - { name: UF_CLIENTE,         source: "UF" }
+    - { name: CIDADE_CLIENTE,     source: "Cidade",    transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: ENDERECO_CLIENTE,   source: ["Logradouro","Número","Complemento"], transforms: [ {type: concat, sep: " "}, {type: upper}, {type: strip_accents} ] }
+    - { name: BAIRRO_CLIENTE,     source: "Bairro",    transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: NOME_CLIENTE,       source: "Nome",      transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: COD_SEGMENTO_CLIENTE, source: "Segmentação", default: "169" }
+    - { name: FREQUENCIA_VISITA,  default: "04" }
+    - { name: TELEFONE_CLIENTE,   source: "Telefone principal", transforms: [ {type: digits_plus_sep, keep: ["()","-","/"," "]} ] }
+    - { name: CONTATO_CLIENTE,    default: "" }
+validations:
+  required: [CODIGO_CLIENTE, UF_CLIENTE, CIDADE_CLIENTE, ENDERECO_CLIENTE, NOME_CLIENTE]
+
+
+7) Empacotamento e rotina
+
+Executável portátil (GUI + chamadas ao Python).
+
+Instalador (opcional).
+
+Agendamento: tarefa no Windows chamando o CLI do engine (modo headless).
+
+8) QA (checklist)
+
+PIPE/ANSI/CRLF corretos; cabeçalhos 01 ok; datas/decimais corretos.
+
+VENDAS: elo 02↔03; RELEST/VENDAS: 1 indústria + 1 filial.
+
+LGPD aplicada; opcionais vazios com PIPE.
+
+Logs claros + CSV de pendências.
+
+9) Comandos úteis
+
+# Engine (dev)
+python -m venv .venv && .venv\Scripts\activate
+pip install -r engine/requirements.txt
+python engine/excel2neogrid.py --help
+
+# Exemplos (defina como Actions no TRAE)
+# validate
+python engine/excel2neogrid.py --validate --excel "in/planilha.xlsx" --out "out" --layouts RELCLI,RELEST --cnpj-ind 03887830009046 --cnpj-filial 12345678901234
+# generate
+python engine/excel2neogrid.py --generate --excel "in/planilha.xlsx" --out "out" --layouts RELCLI,RELEST,RELPRO,RELVEN,VENDAS --cnpj-ind 03887830009046 --cnpj-filial 12345678901234
+
+
+10) Entregáveis
+
+Projeto TRAE com GUI + motor Python integrado.
+
+rules/ (5 layouts) e amostras TXT.
+
+Manual rápido + checklist QA.
+
+Actions (validate/generate) e empacotamento definidos

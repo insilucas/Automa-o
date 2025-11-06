@@ -1,0 +1,24 @@
+output:
+  mask: "RELPRO_{CNPJ_FILIAL}_{DATETIME}.txt"
+  encoding: "ansi"
+  line_ending: "crlf"
+  include_header: true
+header:
+  tipo_registro: "01"
+  identificacao: "RELPRO"
+  versao: "050"
+  numero_relatorio: "{UUID}"
+  data_hora_emissao: "{AAAAMMDDHHMM}"
+  cnpj_emissor: "{CNPJ_FILIAL}"
+  cnpj_destinatario: "03887830009046"
+body:
+  tipo_registro: "02"
+  columns:
+    - { name: CODIGO_PRODUTO, source: "Código", transforms: [ {type: digits} ] }
+    - { name: DESCRICAO_PRODUTO, source: "Descrição", transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: EAN_PRODUTO, source: "EAN", transforms: [ {type: digits} ] }
+    - { name: UNIDADE_MEDIDA, source: "Unidade", default: "UN" }
+    - { name: PRECO_PRODUTO, source: "Preço", transforms: [ {type: decimal, format: "10.05"} ] }
+validations:
+  required: [CODIGO_PRODUTO, DESCRICAO_PRODUTO]
+

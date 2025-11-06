@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# PyInstaller
+build/
+dist/
+*.spec
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Outputs (arquivos gerados)
+out/*.txt
+out/*.TXT
+!out/.gitkeep
+
+# Logs
+*.log
+*.log.*
+
+# Node (legado - não usado mais)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Temporários
+*.tmp
+*.bak
+~$*
+*.cache
+
+# Settings e configurações locais
+*.ini
+*.conf
+settings.ini
+config.local.*
+
+# Arquivos de teste grandes
+test/*.xlsx
+test/*.xls
+!test/planilha_teste.xlsx
+
+# PDFs grandes (opcional - descomente se não quiser subir)
+# *.pdf
+
+# Arquivos de sistema Windows
+$RECYCLE.BIN/
+*.stackdump
+
+# Arquivos de backup
+*.backup
+*.old
+
+# Arquivos de sessão Python
+*.session
+
+# Arquivos de ambiente
+.env
+.env.local

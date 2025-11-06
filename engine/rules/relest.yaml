@@ -1,0 +1,26 @@
+output:
+  mask: "RELEST_{CNPJ_FILIAL}_{DATETIME}.txt"
+  encoding: "ansi"
+  line_ending: "crlf"
+  include_header: true
+header:
+  tipo_registro: "01"
+  identificacao: "RELEST"
+  versao: "050"
+  numero_relatorio: "{UUID}"
+  data_hora_emissao: "{AAAAMMDDHHMM}"
+  cnpj_emissor: "{CNPJ_FILIAL}"
+  cnpj_destinatario: "03887830009046"
+body:
+  tipo_registro: "02"
+  columns:
+    - { name: CODIGO_ESTABELECIMENTO, source: "CNPJ", transforms: [ {type: digits} ] }
+    - { name: NOME_ESTABELECIMENTO, source: "Nome", transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: UF_ESTABELECIMENTO, source: "UF" }
+    - { name: CIDADE_ESTABELECIMENTO, source: "Cidade", transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: ENDERECO_ESTABELECIMENTO, source: ["Logradouro","Número"], transforms: [ {type: concat, sep: " "}, {type: upper}, {type: strip_accents} ] }
+    - { name: BAIRRO_ESTABELECIMENTO, source: "Bairro", transforms: [ {type: upper}, {type: strip_accents} ] }
+    - { name: CEP_ESTABELECIMENTO, source: "CEP", transforms: [ {type: digits} ] }
+validations:
+  required: [CODIGO_ESTABELECIMENTO, NOME_ESTABELECIMENTO, UF_ESTABELECIMENTO]
+

@@ -1,0 +1,33 @@
+output:
+  mask: "VENDAS_{CNPJ_INDUSTRIA}_{CNPJ_FILIAL}_{DATETIME}.txt"
+  encoding: "ansi"
+  line_ending: "crlf"
+  include_header: true
+header:
+  tipo_registro: "01"
+  identificacao: "VENDAS"
+  versao: "050"
+  numero_relatorio: "{UUID}"
+  data_hora_emissao: "{AAAAMMDDHHMM}"
+  cnpj_emissor: "{CNPJ_FILIAL}"
+  cnpj_destinatario: "03887830009046"
+body:
+  tipo_registro_02: "02"
+  tipo_registro_03: "03"
+  columns_02:
+    - { name: NUMERO_NF, source: "Número NF", transforms: [ {type: digits} ] }
+    - { name: SERIE_NF, source: "Série NF", default: "1" }
+    - { name: DATA_EMISSAO_NF, source: "Data Emissão", transforms: [ {type: date, format: "AAAAMMDD"} ] }
+    - { name: CNPJ_CLIENTE, source: "CNPJ Cliente", transforms: [ {type: digits} ] }
+    - { name: VALOR_TOTAL_NF, source: "Valor Total", transforms: [ {type: decimal, format: "10.02"} ] }
+  columns_03:
+    - { name: NUMERO_NF, source: "Número NF", transforms: [ {type: digits} ] }
+    - { name: CODIGO_PRODUTO, source: "Código Produto", transforms: [ {type: digits} ] }
+    - { name: QUANTIDADE, source: "Quantidade", transforms: [ {type: decimal, format: "10.05"} ] }
+    - { name: PRECO_UNITARIO, source: "Preço Unitário", transforms: [ {type: decimal, format: "10.05"} ] }
+    - { name: VALOR_TOTAL_ITEM, source: "Valor Total Item", transforms: [ {type: decimal, format: "10.02"} ] }
+validations:
+  required: [NUMERO_NF, CNPJ_CLIENTE, VALOR_TOTAL_NF]
+  required_03: [NUMERO_NF, CODIGO_PRODUTO, QUANTIDADE]
+  link_02_03: true  # VENDAS precisa do elo 02↔03
+
