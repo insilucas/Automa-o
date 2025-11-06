@@ -2,7 +2,7 @@
 cls
 echo.
 echo ===============================================
-echo   DIAGNOSTICO - Excel para Neogrid
+echo   DIAGNOSTICO - Excel Converter
 echo ===============================================
 echo.
 

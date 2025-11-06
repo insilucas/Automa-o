@@ -1,5 +1,5 @@
 """
-Excel para Neogrid - Conversor Desktop Profissional
+Excel Converter - Conversor Desktop Profissional
 Interface gráfica de alto nível com PySide6 (Qt6)
 Desenvolvido com foco em UX/UI corporativa
 """
@@ -114,23 +114,23 @@ class AnimatedCard(QFrame):
         super().leaveEvent(event)
 
 
-class NeogridMainWindow(QMainWindow):
+class ExcelConverterMainWindow(QMainWindow):
     """Janela principal - Design corporativo moderno"""
     
     def __init__(self):
         super().__init__()
         
         # Configurações
-        self.settings = QSettings("Neogrid", "ExcelConverter")
+        self.settings = QSettings("ExcelConverter", "App")
         self.runner = ProcessRunner(self)
         self.runner.log_message.connect(self.add_log_entry)
         
         # Estado
         self.is_processing = False
-        self.is_dark_theme = self.settings.value("dark_theme", False, type=bool)
+        self.is_dark_theme = True  # Sempre modo escuro
         
         # Configuração da janela
-        self.setWindowTitle("Excel → Neogrid | Conversor Profissional")
+        self.setWindowTitle("Excel Converter | Conversor Profissional")
         self.setMinimumSize(1100, 800)
         self.resize(1280, 900)
         
@@ -139,23 +139,9 @@ class NeogridMainWindow(QMainWindow):
         self._setup_shortcuts()
         self._apply_stylesheet()
         
-        # Garante que a janela seja visível
+        # Garante que a janela seja 100% opaca (sem animações)
         self.setWindowOpacity(1.0)
-        
-        # Animação de entrada suave (opcional, não bloqueia renderização)
-        QTimer.singleShot(100, self._animate_entrance)
-    
-    def _animate_entrance(self):
-        """Animação suave de entrada (não bloqueia renderização)"""
-        try:
-            fade_in = QPropertyAnimation(self, b"windowOpacity")
-            fade_in.setDuration(250)
-            fade_in.setStartValue(0.8)
-            fade_in.setEndValue(1.0)
-            fade_in.setEasingCurve(QEasingCurve.OutCubic)
-            fade_in.start()
-        except:
-            pass  # Se falhar, janela já está visível
+        self.setAttribute(Qt.WA_OpaquePaintEvent, True)
     
     def _build_interface(self):
         """Constrói interface completa"""
@@ -213,7 +199,7 @@ class NeogridMainWindow(QMainWindow):
         title_layout = QVBoxLayout()
         title_layout.setSpacing(2)
         
-        title = QLabel("Excel para Neogrid")
+        title = QLabel("Excel Converter")
         title.setObjectName("title")
         title.setFont(QFont("Segoe UI", 18, QFont.Bold))
         
@@ -241,13 +227,7 @@ class NeogridMainWindow(QMainWindow):
         version_badge.setFont(QFont("Segoe UI", 9, QFont.Bold))
         controls.addWidget(version_badge)
         
-        # Toggle tema
-        self.theme_btn = QPushButton("🌙")
-        self.theme_btn.setObjectName("iconBtn")
-        self.theme_btn.setToolTip("Alternar tema claro/escuro")
-        self.theme_btn.setFixedSize(40, 40)
-        self.theme_btn.clicked.connect(self.toggle_theme)
-        controls.addWidget(self.theme_btn)
+        # Removido botão de tema - apenas modo escuro
         
         layout.addLayout(controls)
         
@@ -516,7 +496,7 @@ class NeogridMainWindow(QMainWindow):
         title.setObjectName("cardTitle")
         title.setFont(QFont("Segoe UI", 14, QFont.Bold))
         
-        desc = QLabel("Selecione os formatos Neogrid que deseja gerar a partir da planilha")
+        desc = QLabel("Selecione os formatos que deseja gerar a partir da planilha")
         desc.setObjectName("cardDesc")
         desc.setFont(QFont("Segoe UI", 10))
         desc.setWordWrap(True)
@@ -940,21 +920,14 @@ class NeogridMainWindow(QMainWindow):
         self.progress.setVisible(False)
         self.status_text.setText("Pronto")
     
-    def toggle_theme(self):
-        """Alterna tema"""
-        self.is_dark_theme = not self.is_dark_theme
-        self.settings.setValue("dark_theme", self.is_dark_theme)
-        self._apply_stylesheet()
-        self.theme_btn.setText("☀️" if self.is_dark_theme else "🌙")
-    
     def _apply_stylesheet(self):
-        """Aplica stylesheet profissional"""
+        """Aplica stylesheet profissional - Apenas modo escuro"""
         if getattr(sys, 'frozen', False):
             base = Path(sys.executable).parent
         else:
             base = Path(__file__).parent
         
-        theme_file = base / "styles" / ("dark.qss" if self.is_dark_theme else "light.qss")
+        theme_file = base / "styles" / "dark.qss"
         
         if theme_file.exists():
             with open(theme_file, 'r', encoding='utf-8') as f:
@@ -995,26 +968,29 @@ class NeogridMainWindow(QMainWindow):
 def main():
     """Ponto de entrada"""
     try:
-        # High DPI support (Qt 6 já tem isso habilitado por padrão, mas mantemos para compatibilidade)
-        if hasattr(Qt, 'AA_EnableHighDpiScaling'):
-            QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
-        if hasattr(Qt, 'AA_UseHighDpiPixmaps'):
-            QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
+        # Cria aplicação ANTES de qualquer configuração
+        app = QApplication(sys.argv)
         
-        # Habilita High DPI scaling no Qt 6 (método novo)
-        QApplication.setHighDpiScaleFactorRoundingPolicy(
+        # High DPI scaling no Qt 6 (após criar QApplication)
+        app.setHighDpiScaleFactorRoundingPolicy(
             Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
         )
         
-        app = QApplication(sys.argv)
-        app.setApplicationName("Excel para Neogrid")
-        app.setOrganizationName("Neogrid")
+        app.setApplicationName("Excel Converter")
+        app.setOrganizationName("ExcelConverter")
         app.setStyle("Fusion")
         
-        window = NeogridMainWindow()
+        # Cria janela
+        window = ExcelConverterMainWindow()
+        
+        # Garante opacidade total ANTES de mostrar
+        window.setWindowOpacity(1.0)
+        window.setAttribute(Qt.WA_OpaquePaintEvent, True)
+        
+        # Mostra janela
         window.show()
-        window.raise_()  # Força a janela para frente
-        window.activateWindow()  # Ativa a janela
+        window.raise_()
+        window.activateWindow()
         
         sys.exit(app.exec())
     except Exception as e:

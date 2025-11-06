@@ -4,6 +4,7 @@ Script para criar executável .exe usando PyInstaller
 
 import sys
 import os
+import subprocess
 from pathlib import Path
 
 try:
@@ -43,8 +44,8 @@ else:
 
 # Comando PyInstaller
 cmd = [
-    str(base_dir / "NeogridApp.py"),
-    "--name=ExcelParaNeogrid",
+    str(base_dir / "ExcelConverter.py"),
+    "--name=ExcelConverter",
     "--onefile",
     "--windowed",  # Sem console
     "--hidden-import=pandas",
@@ -70,7 +71,7 @@ result = subprocess.run(
 )
 
 if result.returncode == 0:
-    print("\n✅ Executável criado em: dist/ExcelParaNeogrid.exe")
+    print("\n✅ Executável criado em: dist/ExcelConverter.exe")
     print("📦 Tamanho aproximado: 50-100 MB (inclui Python e todas dependências)")
 else:
     print("\n❌ Erro ao criar executável")

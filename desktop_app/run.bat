@@ -2,7 +2,7 @@
 cls
 echo.
 echo ===============================================
-echo   EXCEL PARA NEOGRID - CONVERSOR DESKTOP
+echo   EXCEL CONVERTER - CONVERSOR DESKTOP
 echo   Versao Profissional 2.0
 echo ===============================================
 echo.
@@ -38,7 +38,7 @@ if errorlevel 1 (
 echo [3/3] Iniciando aplicacao...
 echo.
 
-py NeogridApp.py
+py ExcelConverter.py
 
 if errorlevel 1 (
     echo.

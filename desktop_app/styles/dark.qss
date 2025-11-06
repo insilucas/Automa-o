@@ -1,6 +1,6 @@
 /* ============================================================================
-   EXCEL PARA NEOGRID - TEMA ESCURO PROFISSIONAL
-   Design System Corporativo de Alto Nível
+   EXCEL CONVERTER - TEMA ESCURO PROFISSIONAL V2
+   Design System Moderno e Sofisticado
    ============================================================================ */
 
 * {
@@ -8,351 +8,525 @@
     outline: none;
 }
 
+/* ============================================================================
+   CORES PRINCIPAIS - Paleta Escura Premium
+   ============================================================================ */
+
 QMainWindow {
     background: qlineargradient(
         x1:0, y1:0, x2:1, y2:1,
-        stop:0 #0F172A,
-        stop:1 #1E293B
+        stop:0 #0a0e27,
+        stop:1 #16213e
     );
 }
 
-/* HEADER ================================================================== */
+QWidget {
+    background: transparent;
+    color: #e4e9f7;
+}
+
+/* ============================================================================
+   HEADER - Cabeçalho Moderno
+   ============================================================================ */
 
 #header {
     background: qlineargradient(
         x1:0, y1:0, x2:1, y2:0,
-        stop:0 #1E293B,
-        stop:1 #0F172A
+        stop:0 #1a1f3a,
+        stop:1 #2d3561
     );
-    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    border-bottom: 2px solid #4a5fc1;
+    padding: 20px;
+    border-radius: 0px;
 }
 
 #logo {
-    color: qlineargradient(
-        x1:0, y1:0, x2:1, y2:0,
-        stop:0 #60A5FA,
-        stop:1 #A78BFA
-    );
+    color: #6c7ff2;
+    font-size: 32px;
+    font-weight: bold;
 }
 
 #title {
-    color: #F8FAFC;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
 #subtitle {
-    color: #94A3B8;
-}
-
-#badge {
-    background: qlineargradient(
-        x1:0, y1:0, x2:0, y2:1,
-        stop:0 #3B82F6,
-        stop:1 #2563EB
-    );
-    color: #FFFFFF;
-    border-radius: 12px;
-    padding: 4px 12px;
-}
-
-/* CARDS ==================================================================== */
-
-AnimatedCard, #card {
-    background: rgba(30, 41, 59, 0.8);
-    border-radius: 16px;
-    border: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-#cardTitle {
-    color: #F8FAFC;
-}
-
-#cardDesc {
-    color: #94A3B8;
-}
-
-/* INPUTS =================================================================== */
-
-#primaryInput {
-    background: #1E293B;
-    border: 2px solid rgba(148, 163, 184, 0.2);
-    border-radius: 12px;
-    padding: 14px 16px;
+    color: #a8b2d1;
     font-size: 13px;
-    color: #F8FAFC;
+    font-weight: 400;
 }
 
-#primaryInput:focus {
-    border: 2px solid #3B82F6;
-    background: rgba(30, 41, 59, 0.9);
-}
-
-#primaryInput:read-only {
-    background: rgba(15, 23, 42, 0.5);
-    color: #94A3B8;
-}
-
-#secondaryInput {
-    background: #1E293B;
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 12px;
-    color: #F8FAFC;
-}
-
-#secondaryInput:focus {
-    border: 1px solid #3B82F6;
-    background: rgba(30, 41, 59, 0.9);
-}
-
-/* BUTTONS ================================================================== */
-
-#primaryBtn {
+#versionBadge {
     background: qlineargradient(
-        x1:0, y1:0, x2:0, y2:1,
-        stop:0 #3B82F6,
-        stop:1 #2563EB
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #667eea,
+        stop:1 #764ba2
     );
-    color: #FFFFFF;
-    border: none;
+    color: white;
     border-radius: 12px;
+    padding: 6px 16px;
     font-weight: 600;
-    padding: 14px 24px;
-}
-
-#primaryBtn:hover {
-    background: qlineargradient(
-        x1:0, y1:0, x2:0, y2:1,
-        stop:0 #60A5FA,
-        stop:1 #3B82F6
-    );
-}
-
-#primaryBtn:pressed {
-    background: #1E40AF;
-}
-
-#primaryBtn:disabled {
-    background: rgba(71, 85, 105, 0.5);
-    color: #64748B;
-}
-
-#secondaryBtn {
-    background: rgba(59, 130, 246, 0.1);
-    color: #60A5FA;
-    border: 2px solid #3B82F6;
-    border-radius: 12px;
-    font-weight: 600;
-    padding: 12px 20px;
-}
-
-#secondaryBtn:hover {
-    background: rgba(59, 130, 246, 0.2);
-    border-color: #60A5FA;
-}
-
-#secondaryBtn:pressed {
-    background: rgba(59, 130, 246, 0.3);
-}
-
-#iconBtn {
-    background: #1E293B;
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 10px;
-    font-size: 16px;
-}
-
-#iconBtn:hover {
-    background: rgba(59, 130, 246, 0.1);
-    border-color: #3B82F6;
-}
-
-#ghostBtn {
-    background: transparent;
-    color: #94A3B8;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 8px;
     font-size: 11px;
 }
 
-#ghostBtn:hover {
-    background: rgba(148, 163, 184, 0.1);
-    color: #60A5FA;
+/* ============================================================================
+   BOTÕES - Design Moderno com Gradientes
+   ============================================================================ */
+
+QPushButton {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3d5af1,
+        stop:1 #2948b1
+    );
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 40px;
 }
 
-/* CHECKBOXES =============================================================== */
+QPushButton:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #4c6aff,
+        stop:1 #3a5ad1
+    );
+    transform: translateY(-2px);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2d48c1,
+        stop:1 #1e3891
+    );
+    padding-top: 14px;
+}
+
+QPushButton:disabled {
+    background: #2a3142;
+    color: #5a6278;
+}
+
+/* Botão Primário (Gerar) */
+QPushButton#generateBtn {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #667eea,
+        stop:1 #764ba2
+    );
+    min-width: 180px;
+    font-size: 15px;
+    padding: 14px 28px;
+}
+
+QPushButton#generateBtn:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #778fff,
+        stop:1 #875cb3
+    );
+}
+
+/* Botão Secundário (Validar) */
+QPushButton#validateBtn {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2ecc71,
+        stop:1 #27ae60
+    );
+    min-width: 160px;
+}
+
+QPushButton#validateBtn:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3fdd82,
+        stop:1 #38bf71
+    );
+}
+
+/* Botão Tema */
+QPushButton#themeBtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 16px;
+    min-width: 50px;
+}
+
+QPushButton#themeBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Botão Arquivo */
+QPushButton#fileBtn {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498db,
+        stop:1 #2980b9
+    );
+}
+
+QPushButton#fileBtn:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #45a9ec,
+        stop:1 #3a91ca
+    );
+}
+
+/* ============================================================================
+   CARDS - Cartões Modernos com Sombras
+   ============================================================================ */
+
+#card {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #1e2746,
+        stop:1 #1a2238
+    );
+    border: 1px solid rgba(108, 127, 242, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+#card:hover {
+    border: 1px solid rgba(108, 127, 242, 0.4);
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #222d52,
+        stop:1 #1e2644
+    );
+}
+
+#cardTitle {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+#cardDesc {
+    color: #a8b2d1;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ============================================================================
+   INPUTS - Campos de Entrada Modernos
+   ============================================================================ */
+
+QLineEdit {
+    background: rgba(30, 39, 70, 0.6);
+    border: 2px solid rgba(108, 127, 242, 0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #e4e9f7;
+    font-size: 14px;
+    selection-background-color: #667eea;
+}
+
+QLineEdit:focus {
+    border: 2px solid #667eea;
+    background: rgba(30, 39, 70, 0.8);
+}
+
+QLineEdit:hover {
+    border: 2px solid rgba(108, 127, 242, 0.5);
+}
+
+QLineEdit:disabled {
+    background: rgba(30, 39, 70, 0.3);
+    border: 2px solid rgba(108, 127, 242, 0.1);
+    color: #5a6278;
+}
+
+QLineEdit::placeholder {
+    color: #6a7489;
+    font-style: italic;
+}
+
+/* ============================================================================
+   CHECKBOXES - Caixas de Seleção Modernas
+   ============================================================================ */
 
 QCheckBox {
-    spacing: 10px;
-    color: #F8FAFC;
+    color: #e4e9f7;
+    spacing: 12px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 QCheckBox::indicator {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 6px;
-    border: 2px solid rgba(148, 163, 184, 0.3);
-    background: #1E293B;
+    border: 2px solid rgba(108, 127, 242, 0.4);
+    background: rgba(30, 39, 70, 0.6);
 }
 
 QCheckBox::indicator:hover {
-    border-color: #3B82F6;
+    border: 2px solid #667eea;
+    background: rgba(102, 126, 234, 0.1);
 }
 
 QCheckBox::indicator:checked {
     background: qlineargradient(
         x1:0, y1:0, x2:1, y2:1,
-        stop:0 #3B82F6,
-        stop:1 #2563EB
+        stop:0 #667eea,
+        stop:1 #764ba2
     );
-    border-color: #3B82F6;
+    border: 2px solid #667eea;
+    image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEzLjMzMzMgNEw2IDExLjMzMzNMMi42NjY2NyA4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K);
 }
 
-/* LAYOUT OPTIONS =========================================================== */
-
-#layoutOption {
-    background: rgba(30, 41, 59, 0.5);
-    border: 1px solid rgba(148, 163, 184, 0.1);
-    border-radius: 12px;
+QCheckBox::indicator:checked:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #778fff,
+        stop:1 #875cb3
+    );
 }
 
-#layoutOption:hover {
-    background: rgba(59, 130, 246, 0.1);
-    border-color: #3B82F6;
+QCheckBox:disabled {
+    color: #5a6278;
 }
 
-#layoutDesc {
-    color: #94A3B8;
+QCheckBox::indicator:disabled {
+    background: rgba(30, 39, 70, 0.3);
+    border: 2px solid rgba(108, 127, 242, 0.1);
 }
 
-/* LOGS PANEL =============================================================== */
+/* ============================================================================
+   LABELS - Rótulos e Textos
+   ============================================================================ */
+
+QLabel {
+    color: #e4e9f7;
+    font-size: 13px;
+}
+
+QLabel#fieldLabel {
+    color: #a8b2d1;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   LOGS - Área de Logs Moderna
+   ============================================================================ */
 
 #logsPanel {
-    background: rgba(30, 41, 59, 0.6);
-    border-left: 1px solid rgba(148, 163, 184, 0.1);
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #141824,
+        stop:1 #0f1419
+    );
+    border: 1px solid rgba(108, 127, 242, 0.2);
+    border-radius: 12px;
+    padding: 16px;
 }
 
-#panelTitle {
-    color: #F8FAFC;
+#logsTitle {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
 }
 
-#logsArea {
-    background: #020617;
-    color: #E2E8F0;
-    border: none;
+#logsCount {
+    background: rgba(102, 126, 234, 0.2);
+    color: #667eea;
     border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QPlainTextEdit#logsArea {
+    background: #0d1117;
+    border: 1px solid rgba(108, 127, 242, 0.15);
+    border-radius: 8px;
+    color: #c9d1d9;
+    font-family: "Consolas", "Monaco", "Courier New", monospace;
+    font-size: 12px;
     padding: 12px;
-    line-height: 1.6;
+    selection-background-color: #264f78;
 }
 
-#statsBox {
-    background: rgba(30, 41, 59, 0.5);
-    border: 1px solid rgba(148, 163, 184, 0.1);
-    border-radius: 10px;
-}
-
-#statsText {
-    color: #94A3B8;
-}
-
-/* FOOTER =================================================================== */
-
-#footer {
-    background: qlineargradient(
-        x1:0, y1:0, x2:1, y2:0,
-        stop:0 #1E293B,
-        stop:1 #0F172A
-    );
-    border-top: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-#validationMsg {
-    color: #94A3B8;
-}
-
-#hint {
-    color: #64748B;
-}
-
-/* STATUS BAR =============================================================== */
-
-#statusBar {
-    background: #1E293B;
-    border-top: 1px solid rgba(148, 163, 184, 0.05);
-    color: #94A3B8;
-}
-
-#statusProgress {
-    background: rgba(15, 23, 42, 0.5);
-    border: none;
-    border-radius: 2px;
-}
-
-#statusProgress::chunk {
-    background: qlineargradient(
-        x1:0, y1:0, x2:1, y2:0,
-        stop:0 #3B82F6,
-        stop:1 #8B5CF6
-    );
-    border-radius: 2px;
-}
-
-/* SCROLLBARS =============================================================== */
+/* ============================================================================
+   SCROLLBARS - Barras de Rolagem Personalizadas
+   ============================================================================ */
 
 QScrollBar:vertical {
-    background: transparent;
-    width: 10px;
-    margin: 0;
+    background: rgba(30, 39, 70, 0.3);
+    width: 12px;
+    border-radius: 6px;
+    margin: 0px;
 }
 
 QScrollBar::handle:vertical {
-    background: rgba(148, 163, 184, 0.3);
-    border-radius: 5px;
-    min-height: 20px;
+    background: rgba(102, 126, 234, 0.4);
+    border-radius: 6px;
+    min-height: 30px;
 }
 
 QScrollBar::handle:vertical:hover {
-    background: rgba(148, 163, 184, 0.5);
+    background: rgba(102, 126, 234, 0.6);
 }
 
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
     height: 0px;
 }
 
 QScrollBar:horizontal {
-    background: transparent;
-    height: 10px;
+    background: rgba(30, 39, 70, 0.3);
+    height: 12px;
+    border-radius: 6px;
+    margin: 0px;
 }
 
 QScrollBar::handle:horizontal {
-    background: rgba(148, 163, 184, 0.3);
-    border-radius: 5px;
-    min-width: 20px;
+    background: rgba(102, 126, 234, 0.4);
+    border-radius: 6px;
+    min-width: 30px;
 }
 
 QScrollBar::handle:horizontal:hover {
-    background: rgba(148, 163, 184, 0.5);
+    background: rgba(102, 126, 234, 0.6);
 }
 
-/* TOOLTIPS ================================================================= */
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
 
-QToolTip {
-    background: #F8FAFC;
-    color: #0F172A;
+/* ============================================================================
+   STATUS BAR - Barra de Status
+   ============================================================================ */
+
+QStatusBar {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1a1f3a,
+        stop:1 #2d3561
+    );
+    border-top: 1px solid rgba(108, 127, 242, 0.3);
+    color: #a8b2d1;
+    padding: 8px;
+}
+
+QProgressBar {
+    background: rgba(30, 39, 70, 0.6);
     border: none;
     border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 11px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    height: 20px;
 }
 
-/* SPLITTER ================================================================= */
+QProgressBar::chunk {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #667eea,
+        stop:1 #764ba2
+    );
+    border-radius: 8px;
+}
+
+/* ============================================================================
+   TOOLTIPS - Dicas de Ferramentas
+   ============================================================================ */
+
+QToolTip {
+    background: #1e2746;
+    border: 1px solid #667eea;
+    border-radius: 6px;
+    color: #e4e9f7;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* ============================================================================
+   SPLITTER - Divisor de Painéis
+   ============================================================================ */
 
 QSplitter::handle {
-    background: transparent;
-    width: 1px;
+    background: rgba(108, 127, 242, 0.2);
+    width: 2px;
 }
 
 QSplitter::handle:hover {
-    background: #3B82F6;
+    background: #667eea;
+}
+
+/* ============================================================================
+   GROUPBOX - Grupos
+   ============================================================================ */
+
+QGroupBox {
+    background: rgba(30, 39, 70, 0.4);
+    border: 1px solid rgba(108, 127, 242, 0.2);
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 20px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 4px 12px;
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #667eea,
+        stop:1 #764ba2
+    );
+    border-radius: 6px;
+    color: white;
+    font-weight: 700;
+}
+
+/* ============================================================================
+   FOOTER - Rodapé
+   ============================================================================ */
+
+#footer {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1a1f3a,
+        stop:1 #2d3561
+    );
+    border-top: 2px solid #4a5fc1;
+    padding: 20px;
+}
+
+/* ============================================================================
+   STATS BOX - Caixa de Estatísticas
+   ============================================================================ */
+
+#statsBox {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+#statsText {
+    color: #a8b2d1;
+    font-size: 12px;
+    line-height: 1.6;
 }

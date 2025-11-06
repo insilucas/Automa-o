@@ -1,5 +1,5 @@
 @echo off
-echo Construindo executavel ExcelParaNeogrid.exe...
+echo Construindo executavel ExcelConverter.exe...
 echo.
 
 REM Ativa venv se existir
